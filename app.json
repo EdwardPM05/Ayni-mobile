@@ -1,0 +1,68 @@
+{
+  "expo": {
+    "name": "Ayni.pe",
+    "slug": "ayni-pe",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/logo.png",
+    "userInterfaceStyle": "light",
+    "scheme": "aynipe",
+    "splash": {
+      "image": "./assets/images/logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#C15938"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "pe.ayni.mobile",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Necesitamos tu ubicación para mostrarte profesionales cercanos.",
+        "NSCameraUsageDescription": "Necesitamos acceso a la cámara para subir fotos de tu perfil.",
+        "NSPhotoLibraryUsageDescription": "Necesitamos acceso a tus fotos para subir imágenes de tu perfil."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#C15938",
+        "foregroundImage": "./assets/images/logo.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "pe.ayni.mobile",
+      "permissions": [
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyCQ3Al9tTzZAfERY8mVqeavJVl654OUljs"
+        }
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-location",
+      "expo-image-picker",
+      [
+        "react-native-maps",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Permitir acceso a tu ubicación para mostrarte profesionales cercanos."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "b58d3a67-af59-4eea-92f0-d0ff959dbdf8"
+      }
+    }
+  }
+}

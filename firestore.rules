@@ -1,0 +1,81 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ==================== USERS ====================
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && request.auth.uid == userId;
+      allow delete: if false;
+    }
+    
+    // ==================== PROFESSIONAL PROFILES ====================
+    match /professionalProfiles/{profileId} {
+      allow read: if true; // Público para que los clientes puedan ver
+      allow create: if request.auth != null && request.auth.uid == profileId;
+      allow update: if request.auth != null && request.auth.uid == profileId;
+      allow delete: if false;
+    }
+    
+    // ==================== SERVICE REQUESTS ====================
+    match /serviceRequests/{requestId} {
+      allow read: if request.auth != null && 
+                    (request.auth.uid == resource.data.clientId || 
+                     request.auth.uid == resource.data.professionalId);
+      allow create: if request.auth != null && 
+                     request.auth.uid == request.resource.data.clientId;
+      allow update: if request.auth != null && 
+                     (request.auth.uid == resource.data.clientId || 
+                      request.auth.uid == resource.data.professionalId);
+      allow delete: if false;
+    }
+    
+    // ==================== CHATS ====================
+    match /chats/{chatId} {
+      allow read: if request.auth != null && 
+                    request.auth.uid in resource.data.participants;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null && 
+                      request.auth.uid in resource.data.participants;
+      allow delete: if false;
+    }
+    
+    match /chats/{chatId}/messages/{messageId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update: if false;
+      allow delete: if false;
+    }
+    
+    // ==================== PAYMENTS ====================
+    match /payments/{paymentId} {
+      allow read: if request.auth != null && 
+                    (request.auth.uid == resource.data.clientId || 
+                     request.auth.uid == resource.data.professionalId);
+      allow create: if false; // SOLO Cloud Functions
+      allow update: if false; // SOLO Cloud Functions
+      allow delete: if false;
+    }
+    
+    // ==================== REVIEWS ====================
+    match /reviews/{reviewId} {
+      allow read: if true; // Público para mostrar calificaciones
+      allow create: if request.auth != null && 
+                     request.auth.uid == request.resource.data.clientId;
+      allow update: if false;
+      allow delete: if false;
+    }
+    
+    // ==================== SUPPORT TICKETS ====================
+    match /supportTickets/{ticketId} {
+      allow read: if request.auth != null && 
+                    request.auth.uid == resource.data.clientId;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null && 
+                      request.auth.uid == resource.data.clientId;
+      allow delete: if false;
+    }
+  }
+}
