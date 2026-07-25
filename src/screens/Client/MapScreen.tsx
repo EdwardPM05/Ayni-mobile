@@ -225,7 +225,6 @@ interface MapScreenProps {
 export default function MapScreen({ navigation, route }: MapScreenProps) {
   const insets = useSafeAreaInsets();
   const webViewRef = useRef<WebView>(null);
-  const { category: initialCategory } = route.params || {};
   const [filteredProfessionals] = useState(PROFESSIONALS);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProfessional, setSelectedProfessional] = useState<any>(null);
@@ -236,6 +235,24 @@ export default function MapScreen({ navigation, route }: MapScreenProps) {
     webViewRef.current?.injectJavaScript(
       `centerMap(${professional.lat}, ${professional.lng});`
     );
+  };
+
+  const handleStartChat = () => {
+    if (!selectedProfessional) return;
+    
+    const chatData = {
+      id: selectedProfessional.uid,
+      name: selectedProfessional.name,
+      category: selectedProfessional.category,
+      profileImage: selectedProfessional.profileImage,
+      isOnline: true,
+      isNew: true,
+      services: selectedProfessional.services,
+      complementaryImages: selectedProfessional.complementaryImages,
+    };
+    
+    setModalVisible(false);
+    navigation.navigate('ChatScreen', { chat: chatData });
   };
 
   const mapHTML = generateMapHTML(filteredProfessionals);
@@ -369,9 +386,9 @@ export default function MapScreen({ navigation, route }: MapScreenProps) {
                 />
               </View>
 
-              <TouchableOpacity style={styles.modalContactButton}>
-                <Ionicons name="logo-whatsapp" size={20} color="#fff" />
-                <Text style={styles.modalContactButtonText}>Contactar por WhatsApp</Text>
+              <TouchableOpacity style={styles.modalChatButton} onPress={handleStartChat}>
+                <Ionicons name="chatbubble-ellipses" size={20} color="#fff" />
+                <Text style={styles.modalChatButtonText}>Iniciar chat</Text>
               </TouchableOpacity>
 
               <View style={{ height: 20 }} />
@@ -599,17 +616,17 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     marginRight: 10,
   },
-  modalContactButton: {
+  modalChatButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#25D366',
+    backgroundColor: '#C15938',
     marginHorizontal: 20,
     paddingVertical: 14,
     borderRadius: 12,
     gap: 8,
   },
-  modalContactButtonText: {
+  modalChatButtonText: {
     fontSize: 15,
     fontWeight: 'bold',
     color: '#fff',

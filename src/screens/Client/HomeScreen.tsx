@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useScrollY } from '../../context/ScrollContext';
+import { useAuth } from '../../context/AuthContext';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -143,6 +144,7 @@ interface HomeScreenProps {
 
 export default function HomeScreen({ navigation }: HomeScreenProps) {
   const { scrollY } = useScrollY();
+  const { user } = useAuth();
   const [selectedProfessional, setSelectedProfessional] = useState<typeof FEATURED_PROFESSIONALS[0] | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
 
@@ -153,6 +155,24 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
   const handleContact = (prof: typeof FEATURED_PROFESSIONALS[0]) => {
     setSelectedProfessional(prof);
     setModalVisible(true);
+  };
+
+  const handleStartChat = () => {
+    if (!selectedProfessional) return;
+    
+    const chatData = {
+      id: selectedProfessional.id,
+      name: selectedProfessional.name,
+      category: selectedProfessional.category,
+      profileImage: selectedProfessional.profileImage,
+      isOnline: selectedProfessional.available,
+      isNew: true,
+      services: selectedProfessional.services,
+      complementaryImages: selectedProfessional.complementaryImages,
+    };
+    
+    setModalVisible(false);
+    navigation.navigate('ChatScreen', { chat: chatData });
   };
 
   return (
@@ -335,10 +355,10 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
                 />
               </View>
 
-              {/* Botón de contactar */}
-              <TouchableOpacity style={styles.modalContactButton}>
-                <Ionicons name="logo-whatsapp" size={20} color="#fff" />
-                <Text style={styles.modalContactButtonText}>Contactar por WhatsApp</Text>
+              {/* Botón de iniciar chat */}
+              <TouchableOpacity style={styles.modalChatButton} onPress={handleStartChat}>
+                <Ionicons name="chatbubble-ellipses" size={20} color="#fff" />
+                <Text style={styles.modalChatButtonText}>Iniciar chat</Text>
               </TouchableOpacity>
 
               <View style={{ height: 20 }} />
@@ -701,17 +721,17 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     marginRight: 10,
   },
-  modalContactButton: {
+  modalChatButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#25D366',
+    backgroundColor: '#C15938',
     marginHorizontal: 20,
     paddingVertical: 14,
     borderRadius: 12,
     gap: 8,
   },
-  modalContactButtonText: {
+  modalChatButtonText: {
     fontSize: 16,
     fontWeight: 'bold',
     color: '#fff',

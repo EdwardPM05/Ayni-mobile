@@ -20,6 +20,16 @@ const CHATS = [
     unread: 2,
     profileImage: require('../../../assets/images/liz_perfil.jpeg'),
     isOnline: true,
+    services: [
+      { type: 'Decoración de eventos', price: 'A pedido' },
+    ],
+    complementaryImages: [
+      require('../../../assets/images/liz1.jpeg'),
+      require('../../../assets/images/liz2.jpeg'),
+      require('../../../assets/images/liz3.jpeg'),
+      require('../../../assets/images/liz4.jpeg'),
+      require('../../../assets/images/liz5.jpeg'),
+    ],
   },
   {
     id: '2',
@@ -30,6 +40,20 @@ const CHATS = [
     unread: 0,
     profileImage: require('../../../assets/images/dgloria_perfil.jpeg'),
     isOnline: false,
+    services: [
+      { type: 'Tortas temáticas artesanales', price: 'A pedido' },
+      { type: 'Maquetas', price: 'A pedido' },
+      { type: 'Bocaditos', price: 'A pedido' },
+    ],
+    complementaryImages: [
+      require('../../../assets/images/dgloria1.jpeg'),
+      require('../../../assets/images/dgloria2.jpeg'),
+      require('../../../assets/images/dgloria4.jpeg'),
+      require('../../../assets/images/dgloria5.jpeg'),
+      require('../../../assets/images/dgloria6.jpeg'),
+      require('../../../assets/images/dgloria7.jpeg'),
+      require('../../../assets/images/dgloria8.jpeg'),
+    ],
   },
   {
     id: '3',
@@ -40,6 +64,18 @@ const CHATS = [
     unread: 1,
     profileImage: require('../../../assets/images/tabula_perfil.jpeg'),
     isOnline: true,
+    services: [
+      { type: 'Bar con Back line (con equipos)', price: '500 por 2 h' },
+      { type: 'Bar sin Back line', price: '800 por 2 h' },
+      { type: 'Eventos privados (cumpleaños, bodas, etc)', price: '900 a 1100 por 2 h' },
+    ],
+    complementaryImages: [
+      require('../../../assets/images/tabula1.jpeg'),
+      require('../../../assets/images/tabula2.jpeg'),
+      require('../../../assets/images/tabula3.jpeg'),
+      require('../../../assets/images/tabula4.jpeg'),
+      require('../../../assets/images/tabula5.jpeg'),
+    ],
   },
   {
     id: '4',
@@ -50,6 +86,16 @@ const CHATS = [
     unread: 0,
     profileImage: require('../../../assets/images/casero_perfil.jpeg'),
     isOnline: false,
+    services: [
+      { type: 'Postres caseros', price: 'A pedido' },
+    ],
+    complementaryImages: [
+      require('../../../assets/images/casero1.jpeg'),
+      require('../../../assets/images/casero2.jpeg'),
+      require('../../../assets/images/casero3.jpeg'),
+      require('../../../assets/images/casero4.jpeg'),
+      require('../../../assets/images/casero5.jpeg'),
+    ],
   },
 ];
 
